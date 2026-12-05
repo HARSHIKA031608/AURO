@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/priyanrajj-hub/VIT---CLASH-OF-COMMITS---META-MONKEY/actions/workflows/ci.yml/badge.svg)](https://github.com/priyanrajj-hub/VIT---CLASH-OF-COMMITS---META-MONKEY/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/priyanrajj-hub/VIT---CLASH-OF-COMMITS---META-MONKEY/actions/workflows/codeql.yml/badge.svg)](https://github.com/priyanrajj-hub/VIT---CLASH-OF-COMMITS---META-MONKEY/actions/workflows/codeql.yml)
-[![Coverage](https://img.shields.io/badge/coverage-93%25-brightgreen)](CHECKS.md)
+[![Coverage](https://img.shields.io/badge/coverage-92%25-brightgreen)](CHECKS.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
 
 > Built for **VIT — Clash of Commits (Major League Hacking / IEEE RAS)**  
@@ -73,7 +73,7 @@ python3 -m venv ~/mlenv
 source ~/mlenv/bin/activate
 pip install -r pi/requirements.txt
 ```
-Edit `pi/config.json` (or pass `--config`) to tune `green_lo`/`green_hi`, `pid` (`kp`, `ki`, `kd`), `center_offset`, and PWM bounds without touching source code.
+Edit `pi/config.json` (or pass `--config`) to tune `green_lo`/`green_hi`, `pid` (`kp`, `ki`, `kd`), `center_offset`, PWM bounds, and `vision_downscale` (`2` = fastest, `±0.5 px` centroid resolution; `1` = bit-exact full resolution) without touching source code.
 
 ### 3. Lock Exposure & Launch
 ```bash
@@ -105,7 +105,7 @@ HUD_TOKEN="your-secret-token" python3 pi/green_go.py --host 0.0.0.0 --camera 0 -
 cppcheck --enable=warning,performance,portability --language=c++ arduino/robot_slave/robot_slave.ino arduino/motor_test/motor_test.ino
 g++ -std=c++17 -Wall -Wextra -Werror tests/test_arduino_firmware.cpp -o /tmp/fw_test && /tmp/fw_test
 
-# 2. Python unit tests (9/9) + bash syntax + synthetic compute benchmark
+# 2. Python unit tests (22/22) + bash syntax + synthetic compute benchmark
 bash -n pi/cam_setup.sh
 python3 -m unittest discover -s tests -v
 python3 tests/benchmark.py --iterations 200
